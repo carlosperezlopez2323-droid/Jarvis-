@@ -38,3 +38,14 @@ El HTML, CSS y JavaScript permanecen juntos en `index.html` para preservar el fu
 - **Toca el reactor** para ver las opciones: Hablar, Chat, Recordatorios, Protocolos, Sistema y Ajustes. Cada una abre un panel desde abajo (se cierra con ✕, tocando fuera o con Escape).
 - **Mantén pulsado el reactor** (0,6 s) para hablar directamente.
 - El diagnóstico solo se actualiza mientras su panel está abierto (ahorra batería).
+
+## Cambios v2.3 — Claude en lugar de Gemini
+- El cerebro ahora es la API de Anthropic (`https://api.anthropic.com/v1/messages`). Modelo por defecto: `claude-haiku-5-5` (rápido y barato para voz). En Ajustes puedes poner `claude-sonnet-5-5` o `claude-opus-5-5`.
+- Necesitas una clave `sk-ant-…` de **console.anthropic.com** (la API se factura aparte de una suscripción a Claude.ai). Pon un límite de gasto en la consola.
+- Claude no guarda la conversación en el servidor: la app envía las últimas 20 mensajes en cada petición (se guardan en el teléfono; «Nueva conversación» las borra).
+- Las claves de Gemini guardadas antes se eliminan al abrir la app.
+
+## Cambios v2.4 — nuevo diseño
+- Reactor rediseñado (anillo de segmentos con etiquetas, aros que giran, triángulo central). Cambia de color según el estado: azul en espera, verde al escuchar y naranja con chispas al pensar.
+- Menú con tarjetas tipo HUD (esquinas cortadas, icono en círculo, información debajo). «Recordatorios» muestra cuántos hay pendientes.
+- **Modo Máximo poder** (botón del menú o decir «máximo poder»): pantalla completa con reloj, red, batería real, globo terráqueo, actividad, memoria y núcleos del teléfono, última orden y respuesta. Los datos son los que el navegador permite leer; no hay lectura de CPU real.
